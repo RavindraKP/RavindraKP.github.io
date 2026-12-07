@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level case study | Ravindra Kumar Pathak</title>
+<meta name="description" content="A personal build: an AI prototype that reads vendor quotes in any format, lines them up with a receipt behind every number, and answers a buyer's questions through to a defensible award.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../index.html"><b>Ravindra Kumar Pathak</b><span>AI Product Portfolio</span></a>
+<nav class="nav" aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#approach">Approach</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="band"><div class="wrap cs-band">
+<p class="crumb"><a href="../index.html#work">Case studies</a> / Level</p>
+<div class="pills"><span class="pill pilot">Personal build</span></div>
+<h1>Level: AI quote comparison for procurement</h1>
+<p class="summary">A working prototype that reads vendor quotes in any format, lines them up on one basis with a receipt behind every number, and lets a buyer ask questions in plain language, through to a defensible award.</p>
+</div></div>
+<div class="wrap cs-layout">
+<div class="cs-main">
+<div class="numbers"><div class="num"><b>0</b><span>wrong prices shown as verified</span></div><div class="num"><b>100%</b><span>of 26 planted edge cases handled</span></div><div class="num"><b>90–95%</b><span>of buyer questions answered correctly</span></div><div class="num"><b>&lt; 5 min</b><span>from inbox to side-by-side comparison</span></div></div>
+<section><h2>The problem</h2><p>A buyer sends a request for quotes. Five vendors reply in five formats: a spreadsheet, a PDF, a Word file, a phone photo and a three-line email. The buyer loses about three days retyping them before anyone can compare.</p><p>The hard part is not the comparison. It is what arrives: different units, currencies, hidden discounts, "freight extra" and lines that were never quoted.</p></section>
+<section><h2>Who it serves</h2><ul><li>Procurement buyers who must compare quotes and defend an award.</li><li>Approvers who need to know how much of an award rests on unverified prices.</li><li>Vendors, who get a link that asks only about their own quote.</li></ul></section>
+<section><h2>My role</h2><p>Solo build, end to end: product decisions, data model, evaluation design and the build itself, working with Claude Code in separate sessions for each part. Every session followed the same ten written rules and handed over through reviewed pull requests.</p></section>
+<section><h2>How it works</h2><ol class="steps"><li>Co-pilot drafts the request for quotes</li><li>Vendor replies read in any format; photos read twice and compared</li><li>Every value checked against the vendor's own words</li><li class="human">Only doubtful points go to the buyer, most money at stake first<span>Human review</span></li><li>All vendors compared on the same lines, units and currency</li><li>Analyst answers questions through a tested award calculator</li><li>Award memo states how much rests on unverified prices</li></ol><p class="flow-note">Step 4 is the human review point.</p></section>
+<section><h2>Key decisions and trade-offs</h2><div class="decision"><h3>Reading is the model's job; arithmetic is code's job</h3><p>The model copies what the vendor wrote and proposes the matching line. Every conversion, exchange rate, discount, total and award is tested code, so no AI arithmetic reaches the screen.</p></div><div class="decision"><h3>No number without a receipt</h3><p>Every price carries the vendor's own words and each conversion step. Code checks those words exist in the source, or the price is never shown as verified.</p></div><div class="decision"><h3>Unknown stays unknown</h3><p>A missing line is "not quoted", never zero or an average. Status comes from checks, not from the model's confidence.</p></div><div class="decision"><h3>Fix the problem upstream</h3><p>Of 33 points the replies raised, 30 could only be settled by the vendor. So each vendor gets an optional personal link that asks only the open questions about their own quote, and never shows rivals or rankings.</p></div></section>
+<section><h2>How quality is measured</h2><ul><li>Scored against a hidden answer key on the demo data, a second set of quotes never used while building, and a vendor layout nobody had seen.</li><li>Wrong prices shown as verified: 0 on every dataset. Planted edge cases handled: 100% on all three.</li><li>About 340 unit tests cover the calculation code.</li><li>One change that lowered scores on unseen quotes was reverted rather than tuned to the answer key.</li><li>Below target: 60–67% of review questions were worth the buyer's time, against a 70% target. It asks more than it should; that is the next fix.</li></ul></section>
+<section><h2>Outcome</h2><ul><li>A live, working prototype built in days, using the lowest-cost model throughout; the whole build's API spend was about $10.</li><li>Code, decisions log and evaluation results are public on <a href="https://github.com/RavindraKP/level-quote-compare">GitHub</a>.</li></ul></section>
+<div class="callout"><h2>Beyond procurement</h2><p>Keeping the model on reading and code on arithmetic, with a receipt behind every number, is the pattern for any AI that turns messy documents into decisions people must defend.</p></div>
+<nav class="pager" aria-label="Case studies"><a href="predictive-models.html"><small>Previous</small>Predictive models</a><a class="next" href="copyeval.html"><small>Next</small>CopyEval</a></nav>
+</div>
+<aside class="aside" aria-label="At a glance">
+<dl>
+<div><dt>Role</dt><dd>Solo builder</dd></div>
+<div><dt>Period</dt><dd>2026</dd></div>
+<div><dt>Built with</dt><dd>Claude Code, Python, Streamlit, Claude API</dd></div>
+<div><dt>Areas</dt><dd>Document extraction, Evals, Human review, Agentic co-pilots</dd></div>
+</dl>
+<nav aria-label="All case studies"><a href="copyeval.html">CopyEval</a><a href="current-affairs.html">Digital Current Affairs</a><a href="ai-classroom.html">AI in Classroom</a><a href="vision-intelligence.html">Vision Intelligence</a><a href="evalflow.html">EvalFlow</a><a href="sandhan.html">Sandhan</a><a href="predictive-models.html">Predictive models</a></nav>
+</aside>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<span>Ravindra Kumar Pathak &middot; <a href="mailto:rkp.stat@gmail.com">rkp.stat@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/ravindra-pathak-987945174">LinkedIn</a></span>
+<span>Case studies describe products I led or contributed to. Figures are as reported from the live products. No proprietary code, data or credentials are published here.</span>
+</div></footer>
+</body>
+</html>
